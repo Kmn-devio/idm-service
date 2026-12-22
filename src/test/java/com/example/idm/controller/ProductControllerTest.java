@@ -147,6 +147,22 @@ class ProductControllerTest {
     }
 
     @Test
+    void createReturnsUnsupportedMediaTypeWhenBodyIsNotJson() {
+        webTestClient.post().uri("/api/products")
+                .contentType(MediaType.TEXT_PLAIN)
+                .bodyValue("name=Laptop")
+                .exchange()
+                .expectStatus().isEqualTo(HttpStatus.UNSUPPORTED_MEDIA_TYPE)
+                .expectBody()
+                .jsonPath("$.status").isEqualTo(415)
+                .jsonPath("$.error").isEqualTo("Unsupported Media Type")
+                .jsonPath("$.message").isEqualTo("Content type must be application/json")
+                .jsonPath("$.path").isEqualTo("/api/products");
+
+        verify(productService, never()).create(any());
+    }
+
+    @Test
     void createReturnsConflictWhenNameAlreadyExists() {
         when(productService.create(LAPTOP_REQUEST))
                 .thenReturn(Mono.error(new ProductAlreadyExistsException("Laptop")));
