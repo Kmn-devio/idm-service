@@ -1,0 +1,6 @@
+services:
+  idm-service:
+    build: .
+    image: idm-service:1.0.0
+    ports:
+      - "8080:8080"
