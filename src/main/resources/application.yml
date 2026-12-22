@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: idm-service
+  r2dbc:
+    # DB_CLOSE_DELAY=-1 keeps the in-memory database alive while the application runs
+    url: r2dbc:h2:mem:///idmdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+
+server:
+  port: 8080
